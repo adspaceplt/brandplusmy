@@ -77,29 +77,20 @@ if (still) all('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); 
 
 // Motion: content is hidden only while this script is running
 if (!still && 'IntersectionObserver' in window) {
-  // Split headlines at their existing line breaks; the words stay the same
-  for (const h of all('.banner-full-width h1, .inner .banner-wrapper-left h1, .inner .banner-title-wrapper h1, .kw-hero h1')) {
-    const lines = [[]];
-    for (const n of [...h.childNodes]) n.nodeName === 'BR' ? lines.push([]) : lines.at(-1).push(n);
-    h.replaceChildren(...lines.map((ns, i) => {
-      const o = document.createElement('span'), s = document.createElement('span');
-      o.className = 'ln'; s.style.setProperty('--d', .15 + i * .14 + 's'); s.append(...ns); o.append(s); return o;
-    }));
-    h.classList.add('watch');
-  }
-  const rise = (sel, step = .1) => all(sel).forEach((e, i) => { e.classList.add('rise', 'watch'); e.style.setProperty('--d', i % 5 * step + 's'); });
-  rise('.banner-description-white, .banner-description, .banner-link-wtapper, .kw-hero p, .kw-hero a', .15);
+  const rise = (sel, step = .05) => all(sel).forEach((e, i) => { e.classList.add('rise', 'watch'); e.style.setProperty('--d', i % 5 * step + 's'); });
+  rise('.banner-full-width h1, .inner .banner-wrapper-left h1, .inner .banner-title-wrapper h1, .kw-hero h1');
+  rise('.banner-description-white, .banner-description, .banner-link-wtapper, .kw-hero p, .kw-hero a');
   rise('.card-wrapper-small, .services-item');
   rise('.medium-wrapper-title, .number-holder');
-  rise('.text-content-wrapper-medium > *, .spark-3-column-flex-row > div, .kw section, .inner .flex-vertical-center > *', .08);
-  rise('.text-content-wrapper > *, .right-text-content > *', .08);
-  rise('.light-border-bottom h2, .company-logo-wrapper img', .06);
-  rise('.footer-brand-wrapper > *', .12);
-  for (const i of all('.column-image-medium, .column-image-large, .image-6')) i.parentElement.classList.add('wipe', 'watch');
+  rise('.text-content-wrapper-medium > *, .spark-3-column-flex-row > div, .kw section, .inner .flex-vertical-center > *');
+  rise('.text-content-wrapper > *, .right-text-content > *');
+  rise('.light-border-bottom h2, .company-logo-wrapper img');
+  rise('.footer-brand-wrapper > *');
+  for (const i of all('.column-image-medium, .column-image-large, .image-6')) i.parentElement.classList.add('rise', 'watch');
   root.classList.add('fx');
   const count = el => {
     const end = el.textContent, max = +end.replace(/\D/g, ''), tail = end.replace(/[\d,]/g, ''), t0 = performance.now();
-    const step = t => { const p = Math.min(1, (t - t0) / 1600), v = Math.round(max * (1 - (1 - p) ** 4));
+    const step = t => { const p = Math.min(1, (t - t0) / 500), v = Math.round(max * (1 - (1 - p) ** 4));
       el.textContent = p < 1 ? v.toLocaleString('en') + tail : end; if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
@@ -109,11 +100,9 @@ if (!still && 'IntersectionObserver' in window) {
   requestAnimationFrame(() => requestAnimationFrame(() => all('.watch').forEach(e => seen.observe(e))));
 }
 let last = 0, busy = false;
-const hero = document.querySelector('.banner-full-width');
 const onScroll = () => { busy = false; const y = Math.max(0, scrollY);
   root.classList.toggle('scrolled', y > 40);
   root.classList.toggle('navup', y > 500 && y > last && !root.classList.contains('menu-open'));
-  if (!still && hero && y < hero.offsetHeight) hero.style.setProperty('--hy', Math.min(y * .06, hero.offsetHeight * .055) + 'px');
   last = y; };
 addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
