@@ -29,3 +29,4 @@ a:focus-visible,button:focus-visible,.w-tab-link:focus-visible{outline:3px solid
 .kw-hero p{margin-left:0;margin-right:0}
 .kw summary,.kw th{line-height:1.4}
 .kw ul{list-style:disc;padding-left:22px}
+.card-title .kw-link,h5 .kw-link{font:inherit;letter-spacing:inherit}
