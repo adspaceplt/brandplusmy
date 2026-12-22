@@ -70,7 +70,7 @@ p { text-transform: none; }
 .numbers-light-background { border-radius: var(--r-l) 0 0 var(--r-l); }
 
 /* policy pages */
-.spark-section-3, .spark-section-4 { background: var(--paper); }
+.spark-section-3, .spark-section-4 { background: var(--paper); padding-top: 150px; }
 
 /* plastic injection molding page */
 .kw { max-width: var(--page); margin: 0 auto; padding: var(--s4) var(--pad) var(--s6); }
