@@ -21,6 +21,14 @@ const setMenu = open => {
   if (open) root.classList.remove('navup');
 };
 if (burger) {
+  // Sustainability folds open on tap; on a Sustainability page it starts open
+  const drop = document.querySelector('.nav-dropdown'), fold = drop.querySelector('.nav-dropdown-toggle');
+  const setFold = open => { drop.classList.toggle('is-open', open); fold.setAttribute('aria-expanded', open); };
+  if (matchMedia('(max-width: 991px)').matches) {
+    fold.setAttribute('role', 'button');
+    setFold(!!drop.querySelector('.w--current'));
+    onPress(fold, () => setFold(!drop.classList.contains('is-open')));
+  }
   const close = document.querySelector('.close-menu-button');
   onPress(burger, e => { e.stopPropagation(); setMenu(true); close.focus(); });
   onPress(close, () => { setMenu(false); burger.focus(); });
