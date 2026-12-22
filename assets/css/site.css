@@ -230,6 +230,9 @@ strong, b, th { font-weight: 600; }
 @media (min-width: 768px) { .product-tabs { padding-bottom: 64px; } }
 @media (max-width: 767px) { .product-tabs .spark-super-simple-flat-tabs-menu { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin-bottom: 24px; } .tab-intro { margin-bottom: 32px; } }
 
+/* numbers a phone turns into links by itself stay plain text */
+a[x-apple-data-detectors], .no-decor a[href^="tel"] { color: inherit; font: inherit; text-decoration: none; pointer-events: none; }
+
 /* client logos */
 .company-logo-wrapper img { margin: 0; object-fit: contain; }
 
