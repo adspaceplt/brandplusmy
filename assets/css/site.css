@@ -224,7 +224,7 @@ p { text-transform: none; }
 @media (min-width: 992px) {
   .banner-full-width + .section .column-wrapper:last-child .overflow-hidden, .banner-full-width + .section .column-image-medium { height: 100%; margin-top: 0; }
   .banner-full-width + .section .column-image-medium { object-fit: cover; object-position: 62% 50%; }
-  .company-logo-wrapper img { width: 100%; max-width: none; height: 124px; padding: 36px 30px; border: 1px solid var(--line); border-radius: var(--r-m); }
+  .company-logo-wrapper img { width: 100%; max-width: none; height: 104px; padding: 26px 28px; }
   .nav-dropdown-list-2 { display: block; visibility: hidden; opacity: 0; transform: translateY(8px); box-shadow: var(--shadow); transition: opacity .3s, transform .4s var(--ease), visibility .3s; }
   .nav-dropdown:is(:hover, :focus-within) .nav-dropdown-list-2 { visibility: visible; opacity: 1; transform: none; }
 }
@@ -263,7 +263,6 @@ p { text-transform: none; }
 .card-wrapper-small::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--brand); transform: translateY(101%); transition: transform .6s var(--ease); }
 .card-wrapper-small * { transition: color .4s, background-color .4s, width .6s var(--ease); }
 .spark-wrapped-card img { transition: transform .9s var(--ease); }
-.company-logo-wrapper img { transition: background-color .4s, border-color .4s; }
 .contacts-input, .contacts-textarea { transition: background-color .3s, border-color .3s; }
 @media (hover: hover) {
   .primary-button:hover, .primary-button-white:hover, .banner-link-wtapper .link-with-icon:hover, .buy-this-template:hover { transform: translateY(-2px); box-shadow: 0 12px 26px #0e172233; }
@@ -273,7 +272,6 @@ p { text-transform: none; }
   .card-wrapper-small:hover .card-number-line { background: #fff; width: 110px; }
   .spark-wrapped-card:hover img { transform: scale(1.045); }
   .services-item:hover { background: #e4ebf5; }
-  .company-logo-wrapper img:hover { background: var(--surface); border-color: transparent; }
 }
 
 /* entrances: only while site.js is running (.fx) */
