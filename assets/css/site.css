@@ -257,6 +257,12 @@ p { text-transform: none; }
   .banner-full-width + .section .column-image-medium { object-fit: cover; object-position: 62% 50%; }
   .company-logo-wrapper img { width: 100%; max-width: none; height: 104px; padding: 26px 28px; }
   .w-slide { aspect-ratio: 2/1; }
+  .nav-dropdown-list-2 { width: max-content; min-width: 210px; margin-top: 12px; padding: 8px; }
+  .nav-dropdown-list-2::before { content: ""; position: absolute; inset: -14px 0 auto; height: 14px; }
+  .nav-dropdown-link-line-2 { display: none; }
+  .nav-dropdown-link-wrapper { overflow: visible; }
+  .nav-dropdown-link-4, .nav-dropdown-link-4:hover { margin: 0; padding: 11px 16px; border-radius: var(--r-s); white-space: nowrap; }
+  .nav-dropdown-link-4:is(:hover, :focus-visible, .w--current) { background: var(--surface); color: var(--action); }
   .nav-dropdown-list-2 { display: block; visibility: hidden; opacity: 0; transform: translateY(8px); box-shadow: var(--shadow); transition: opacity .3s, transform .4s var(--ease), visibility .3s; }
   .nav-dropdown:is(:hover, :focus-within) .nav-dropdown-list-2 { visibility: visible; opacity: 1; transform: none; }
 }
