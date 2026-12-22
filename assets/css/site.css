@@ -252,6 +252,9 @@ strong, b, th { font-weight: 600; }
 .slider-dot[aria-current] { background: var(--action); color: #fff; }
 
 /* menu */
+/* client logo: always its true proportions (6.2 to 1), never squeezed or stretched */
+.nav-container .brand { flex: none; }
+.nav-container .logo { flex: none; width: min(217px, 58vw); height: auto; }
 .nav-dropdown-link-4, .spark-flat-tab > div { color: inherit; }
 .nav-dropdown-link-4 { color: var(--ink); }
 .nav-link, .nav-primary-button { white-space: nowrap; }
@@ -304,7 +307,9 @@ strong, b, th { font-weight: 600; }
 }
 @media (max-width: 991px) {
   .menu-button, .close-menu-button { display: block; cursor: pointer; }
-  .menu-button.w-nav-button { padding: 10px 0 10px 12px; }
+  .menu-button.w-nav-button { padding: 10px 0 10px 12px; flex: none; }
+  .menu-button .image-burger { width: 30px; max-width: none; height: auto; }
+  .nav-wrapper-small { display: none; }
   .nav-menu.w-nav-menu { display: block; position: fixed; inset: 0 auto 0 0; z-index: 5; width: min(320px, 84vw); height: 100dvh; overflow-y: auto; background: var(--paper); border-radius: 0 var(--r-l) var(--r-l) 0; text-align: left; transform: translateX(-102%); visibility: hidden; transition: transform .3s var(--ease), visibility .3s; }
   .menu-open .nav-menu.w-nav-menu { transform: none; visibility: visible; }
   .navbar::before { content: ""; display: block; position: fixed; inset: -40px 0 0; width: 100%; height: 200vh; background: #0e172273; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; }
