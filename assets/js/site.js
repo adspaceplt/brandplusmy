@@ -1,6 +1,6 @@
-// Years in business: 31 is written in the page for 2027, then goes up by one every January.
+// Years in business: this year minus the founding year, so it goes up by one every January.
 document.querySelectorAll('[data-since]').forEach(el => {
-  el.textContent = Math.max(+el.textContent, new Date().getFullYear() - el.dataset.since);
+  el.textContent = new Date().getFullYear() - el.dataset.since;
 });
 
 // Brandplus site behaviour: menu, tabs, slider and motion. No libraries.
