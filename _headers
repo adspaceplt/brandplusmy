@@ -2,5 +2,29 @@
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
 
+# Pictures and videos: not in image search, not displayable on other websites.
+# Pages stay in normal search, and link previews still work.
+# Do not block these folders in robots.txt: search engines must be able to read this rule.
 /assets/img/*
   Cache-Control: public, max-age=604800
+  X-Robots-Tag: noindex
+  Cross-Origin-Resource-Policy: same-site
+
+/assets/videos/*
+  X-Robots-Tag: noindex
+  Cross-Origin-Resource-Policy: same-site
+
+/assets/og/*
+  X-Robots-Tag: noindex
+
+/assets/og.jpg
+  X-Robots-Tag: noindex
+
+# Exceptions: the Brandplus logo and building photos may appear in image search
+/assets/img/brandplus-*
+  ! X-Robots-Tag
+  ! Cross-Origin-Resource-Policy
+
+/assets/img/img_4313-*
+  ! X-Robots-Tag
+  ! Cross-Origin-Resource-Policy
