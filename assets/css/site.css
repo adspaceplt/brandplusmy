@@ -70,7 +70,7 @@ p { text-transform: none; }
 /* tinted and dark bands */
 .light-background-min-height, .section.light-background { background-color: var(--surface); }
 .light-border-bottom { border-color: transparent; }
-.footer { background: var(--night); text-align: left; }
+.footer { padding-bottom: 0; background: var(--night); text-align: left; }
 .footer-brand-wrapper { align-items: flex-start; text-align: left; max-width: none; margin-left: 0; }
 
 /* services: a grid of tiles */
@@ -109,7 +109,11 @@ p { text-transform: none; }
   :root { --veil: linear-gradient(0deg, #04122cd9 0, #04122cbf 60%, #04122c73 100%); }
 }
 @media (max-width: 991px) {
-  .company-logo-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); width: 100%; align-items: center; justify-items: center; }
+  /* the logo groups join into one grid; a single logo on the last row is centred */
+  .light-border-bottom .base-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); align-items: center; justify-items: center; }
+  .light-border-bottom h2.paragraph-small { grid-column: 1/-1; justify-self: start; }
+  .company-logo-wrapper { display: contents; }
+  .company-logo-wrapper:last-child img:last-child { grid-column: 1/-1; }
 }
 @media (max-width: 767px) {
   .inner :is(.about-us-banner, .services-banner, .shop-banner, .portfolio-banner, .contact-us-banner) { min-height: 420px; padding: 130px 0 44px; }
@@ -117,7 +121,7 @@ p { text-transform: none; }
   .kw-hero { padding: 140px 0 56px; }
   .kw { padding: var(--s1) var(--pad) var(--s5); }
   .kw section { padding: 36px 0; }
-  .company-logo-wrapper { grid-template-columns: repeat(2, 1fr); gap: var(--s3); align-items: center; justify-items: center; }
+  .light-border-bottom .base-container { grid-template-columns: repeat(2, 1fr); gap: 28px var(--s3); }
 }
 }
 
@@ -222,11 +226,10 @@ p { text-transform: none; }
 /* footer */
 .footer-title { color: #fff; font-size: var(--h-page); font-weight: 600; line-height: 1; letter-spacing: -.045em; text-align: left; max-width: 13em; }
 .footer-brand-description { text-align: left; font-size: var(--t-lead); line-height: 1.6; margin-left: 0; }
-/* the logo in white, straight on the navy */
-.footer-brand, .footer-brand.w--current { order: 1; align-self: flex-start; margin: 0 0 28px; padding: 0; }
-.footer-bottom-wrapper { order: 2; margin-top: 0; }
-.footer-logo { clip-path: inset(0 0 9% 0); width: 300px; max-width: 78vw; height: auto; padding: 0; margin-left: -6px; background: none; border-radius: 0; filter: brightness(0) invert(1); transition: opacity .3s; }
-.footer-brand:hover .footer-logo { opacity: .8; }
+/* brand logo: always in its original colours, on a white strip across the full page width */
+.footer .footer-brand, .footer-brand.w--current { display: block; width: 100%; margin: 56px 0 0; padding: 26px 0; text-align: left; border-radius: 0; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
+.footer-bottom-wrapper { margin-top: 0; }
+.footer-logo { width: 300px; max-width: 70vw; height: auto; padding: 0; margin-left: -6px; background: none; border-radius: 0; }
 .more-templates { position: static; margin: 0 auto; box-shadow: none; width: max-content; max-width: 100%; }
 
 /* plastic injection molding page */
@@ -271,7 +274,6 @@ p { text-transform: none; }
   .number-title.desktop-text-color-white { color: var(--brand); }
   .footer-copyright { text-align: left; justify-content: flex-start; font-size: 14px; line-height: 1.6; }
   .footer-rights-holder, .footer-social-links-wrapper { justify-content: flex-start; }
-  .footer { padding-bottom: 96px; }
   .footer-copyright-link { margin-left: 0; }
   .card-wrapper-small, .services-item { padding: 28px 24px 32px; }
   .card-wrapper-small .card-title { margin-top: 28px; }
