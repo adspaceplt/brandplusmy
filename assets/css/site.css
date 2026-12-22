@@ -225,7 +225,7 @@ p { text-transform: none; }
 /* the logo in white, straight on the navy */
 .footer-brand, .footer-brand.w--current { order: 1; align-self: flex-start; margin: 0 0 28px; padding: 0; }
 .footer-bottom-wrapper { order: 2; margin-top: 0; }
-.footer-logo { width: 300px; max-width: 78vw; height: auto; padding: 0; margin-left: -6px; background: none; border-radius: 0; filter: brightness(0) invert(1); transition: opacity .3s; }
+.footer-logo { clip-path: inset(0 0 9% 0); width: 300px; max-width: 78vw; height: auto; padding: 0; margin-left: -6px; background: none; border-radius: 0; filter: brightness(0) invert(1); transition: opacity .3s; }
 .footer-brand:hover .footer-logo { opacity: .8; }
 .more-templates { position: static; margin: 0 auto; box-shadow: none; width: max-content; max-width: 100%; }
 
@@ -272,6 +272,7 @@ p { text-transform: none; }
   .footer-copyright { text-align: left; justify-content: flex-start; font-size: 14px; line-height: 1.6; }
   .footer-rights-holder, .footer-social-links-wrapper { justify-content: flex-start; }
   .footer { padding-bottom: 96px; }
+  .footer-copyright-link { margin-left: 0; }
   .card-wrapper-small, .services-item { padding: 28px 24px 32px; }
   .card-wrapper-small .card-title { margin-top: 28px; }
   .text-content-wrapper-medium { padding: 36px 26px; border-radius: var(--r-m); }
