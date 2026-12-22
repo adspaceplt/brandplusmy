@@ -223,6 +223,9 @@ strong, b, th { font-weight: 600; }
 .spark-wrapped-card { border-radius: var(--r-m); overflow: hidden; }
 .medium-wrapper.machineimgbg .image-6 { width: 100%; height: 100%; max-width: none; min-height: 420px; object-fit: cover; border-radius: 0; }
 
+/* Products: room between the last photos and the footer */
+@media (min-width: 768px) { .spark-side-flat-tab-parent { padding-bottom: 64px; } }
+
 /* client logos */
 .company-logo-wrapper img { margin: 0; object-fit: contain; }
 
