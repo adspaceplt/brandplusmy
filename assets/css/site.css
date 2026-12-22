@@ -110,7 +110,6 @@ strong, b, th { font-weight: 600; }
   .kw section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: 64px; }
   .kw section > * { grid-column: 2; }
   .kw section > h2 { grid-column: 1; grid-row: 1 / span 12; }
-  .spark-stacked-flat-tabs-menu { position: sticky; top: 120px; align-self: flex-start; }
 }
 @media (max-width: 991px) {
   .section-half-width .medium-wrapper:not(.machineimgbg) { padding-left: var(--pad); padding-right: var(--pad); }
@@ -163,7 +162,7 @@ strong, b, th { font-weight: 600; }
 .column-wrapper h2, .column-wrapper-small h2, .contacts-content-wrapper h2, .bottom-space-small, .heading-3 { font-size: var(--h-block); }
 .heading-2 { font-size: var(--h-section); }
 .spark-section-3 h3, .spark-section-4 h3, .spark-section-3 h1 strong { font-size: var(--h-sub); }
-.values-card .card-title, .values-card strong, .spark-section-4 h5, .spark-section-3 h5, .spark-section-3 h5 strong, .tab-h5, .spark-side-tabs-content h4 { font-size: var(--h-card); }
+.values-card .card-title, .values-card strong, .spark-section-4 h5, .spark-section-3 h5, .spark-section-3 h5 strong, .product-tabs h4 { font-size: var(--h-card); }
 .primary-card-number { font-size: 20px; }
 .spark-section-3 p, .spark-section-4 p, .column-wrapper p, .number-holder p, .footer-copyright-link { font-size: var(--t-body); }
 .column-wrapper .section-subtitle, .paragraph-small { font-size: var(--t-body); }
@@ -223,8 +222,13 @@ strong, b, th { font-weight: 600; }
 .spark-wrapped-card { border-radius: var(--r-m); overflow: hidden; }
 .medium-wrapper.machineimgbg .image-6 { width: 100%; height: 100%; max-width: none; min-height: 420px; object-fit: cover; border-radius: 0; }
 
-/* Products: room between the last photos and the footer */
-@media (min-width: 768px) { .spark-side-flat-tab-parent { padding-bottom: 64px; } }
+/* Products: the same tab bar as Facilities, with the chosen tab's description under it */
+.product-tabs .spark-super-simple-flat-tabs-menu { margin-bottom: 32px; }
+.product-tabs .spark-wrapped-card.spark-stacked { gap: 0; grid-template-rows: none; }
+.product-tabs .spark-three-column-grid + h4 { margin-top: 48px; }
+.tab-intro { max-width: 62ch; margin: 0 0 40px; color: var(--text); font-size: var(--t-body); line-height: 1.65; }
+@media (min-width: 768px) { .product-tabs { padding-bottom: 64px; } }
+@media (max-width: 767px) { .product-tabs .spark-super-simple-flat-tabs-menu { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin-bottom: 24px; } .tab-intro { margin-bottom: 32px; } }
 
 /* client logos */
 .company-logo-wrapper img { margin: 0; object-fit: contain; }
@@ -238,10 +242,7 @@ strong, b, th { font-weight: 600; }
 
 /* tabs */
 .w-tab-link { cursor: pointer; }
-.spark-flat-tab > div, .spark-side-flat-tab .tab-h5 { font-weight: 600; }
-.spark-side-flat-tab { border: 0; border-radius: var(--r-m); padding: 28px 28px; margin-bottom: 12px; }
-.spark-side-flat-tab { box-shadow: inset 0 0 0 1px var(--line); }
-.spark-side-flat-tab.w--current { background: var(--surface); box-shadow: inset 0 0 0 2px var(--action); }
+.spark-flat-tab > div { font-weight: 600; }
 
 /* slider */
 .w-slider { height: auto; min-height: 0; background: var(--surface); border-radius: var(--r-l); overflow: hidden; }
@@ -398,8 +399,6 @@ strong, b, th { font-weight: 600; }
   .number-wrapper-large, .number-wrapper-large.split { row-gap: 32px; }
   .spark-super-simple-flat-tabs-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .spark-flat-tab.spark-small, .spark-flat-tab.spark-small:hover { padding: 12px 4px; font-size: clamp(14px, 3.9vw, 16px); text-align: center; }
-  .spark-stacked-flat-tabs-menu { margin-bottom: 36px; }
-  .spark-side-flat-tab { padding: 20px 24px; }
   .spark-3-column-flex-row img { width: 100%; }
 }
 }
