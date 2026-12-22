@@ -1,7 +1,5 @@
 # Keep Cloudflare preview addresses out of search results
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
+https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
 
 /assets/img/*
