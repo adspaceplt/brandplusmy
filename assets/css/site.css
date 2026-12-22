@@ -383,6 +383,10 @@ strong, b, th { font-weight: 600; }
   .light-border-bottom .base-container { padding-bottom: 64px; }
 }
 @media (max-width: 767px) {
+  /* WhatsApp: a round icon on phones; the words stay for screen readers */
+  .buy-this-template { --btn-ink: #fff; --btn-over-ink: #128c4b; justify-content: center; width: 52px; height: 52px; padding: 0; }
+  .buy-this-template::before { content: ""; width: 28px; height: 28px; background: currentColor; -webkit-mask: url(/assets/images/whatsapp.svg) center/contain no-repeat; mask: url(/assets/images/whatsapp.svg) center/contain no-repeat; }
+  .buy-this-template .text-block-5 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .number-wrapper-large, .number-wrapper-large.split { row-gap: 32px; }
   .spark-super-simple-flat-tabs-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .spark-flat-tab.spark-small, .spark-flat-tab.spark-small:hover { padding: 12px 4px; font-size: clamp(14px, 3.9vw, 16px); text-align: center; }
