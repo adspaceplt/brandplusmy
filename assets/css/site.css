@@ -165,9 +165,12 @@ p { text-transform: none; }
 
 /* buttons and links */
 .primary-button, .primary-button-white, .nav-primary-button, .banner-link-wtapper .link-with-icon { border-radius: var(--r-pill); font-weight: 600; }
-.primary-button, .primary-button-white { padding: 17px 30px; }
-.banner-link-wtapper { width: auto; max-width: 340px; padding: 0; background: none; }
-.banner-link-wtapper .link-with-icon { display: flex; align-items: center; width: 100%; padding: 17px 28px; white-space: nowrap; }
+/* one size for every page button: 50px tall */
+.primary-button, .primary-button-white, .banner-link-wtapper .link-with-icon { padding: 11px 26px; font-size: 16px; line-height: 24px; }
+.nav-primary-button.tablet-mobile-hidden { padding: 8px 18px; font-size: 14px; line-height: 20px; }
+.banner-link-wtapper { width: fit-content; padding: 0; background: none; }
+.banner-link-wtapper .link-with-icon { display: flex; align-items: center; white-space: nowrap; }
+.banner-link-wtapper .text-button-icon { margin: 0 0 0 20px; }
 /* one style for every button: solid at rest, inverted outline on hover.
    Each type sets its colours; the rules are shared, so all buttons act alike. */
 .primary-button, .nav-primary-button { --btn: var(--action); --btn-ink: #fff; --btn-over: #fff; }
@@ -312,7 +315,7 @@ p { text-transform: none; }
   .nav-dropdown.is-open .nav-dropdown-toggle { border-bottom-color: transparent; }
   .nav-dropdown-link-4, .nav-dropdown-link-4:hover { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 0 0 16px; font-size: 16px; line-height: 1.4; }
   .nav-tablet-button-holder { margin-top: 24px; }
-  .nav-tablet-button-holder .primary-button { display: block; width: 100%; padding: 11px 20px; font-size: 16px; line-height: 1.5; }
+  .nav-tablet-button-holder .primary-button { display: block; width: 100%; }
 }
 @media (max-width: 767px) {
   .number-title.desktop-text-color-white { color: var(--brand); }
@@ -329,8 +332,10 @@ p { text-transform: none; }
 }
 
 @layer child {
-@media (min-width: 992px) and (max-width: 1180px) {
-  .nav-container { padding-left: 24px; padding-right: 16px; }
+@media (min-width: 992px) and (max-width: 1279px) {
+  .nav-container { padding-left: 18px; padding-right: 12px; }
+  .nav-primary-button.tablet-mobile-hidden { padding: 7px 14px; font-size: 13px; }
+  .nav-container .logo { width: 200px; height: auto; }
   .nav-dropdown-toggle, .nav-dropdown-toggle * { font-size: 15px; white-space: nowrap; }
   .nav-link { margin-left: 0; margin-right: 0; padding-left: 9px; padding-right: 9px; font-size: 15px; }
 }
