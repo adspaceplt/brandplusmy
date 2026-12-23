@@ -8,7 +8,7 @@
 :root {
   /* colour */
   --brand: #003c8a; --navy: #06306b; --action: #0a4da6; --action-deep: #06306b; --primary: var(--action); --ink: #0e1722; --night: #08182f; --text: #4b5968;
-  --paragraph-gray: var(--text); --text-dark: var(--ink); --black: var(--ink); --spark-library-black: var(--ink); --spark-library-foreground-secondary: var(--text); --spark-library-background--interactive: var(--line); --spark-library-light-steel-purple: var(--line); --surface: #f1f4f8; --line: #dde3ea; --paper: #fff; --focus: #5b9bf0; --whatsapp: #25d366;
+  --paragraph-gray: var(--text); --text-dark: var(--ink); --black: var(--ink); --spark-library-black: var(--ink); --spark-library-foreground-secondary: var(--text); --spark-library-background--interactive: var(--line); --spark-library-light-steel-purple: var(--line); --surface: #f1f4f8; --line: #dde3ea; --paper: #fff; --focus: #5b9bf0;
   --veil: linear-gradient(90deg, #04122ce0 0, #04122c99 50%, #04122c40 100%);
   /* type */
   --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -185,19 +185,16 @@ strong, b, th { font-weight: 600; }
 .banner-link-wtapper .text-button-icon { margin: 0 0 0 20px; }
 /* one style for every button: solid at rest, inverted outline on hover.
    Each type sets its colours; the rules are shared, so all buttons act alike. */
-.primary-button, .nav-primary-button { --btn: var(--action); --btn-ink: #fff; --btn-over: #fff; }
+.primary-button, .nav-primary-button, .buy-this-template { --btn: var(--action); --btn-ink: #fff; --btn-over: #fff; }
 .primary-button-white, .banner-link-wtapper .link-with-icon { --btn: #fff; --btn-ink: var(--ink); --btn-over: transparent; }
-.buy-this-template { --btn: var(--whatsapp); --btn-ink: #0b2e17; --btn-over: #fff; --btn-over-ink: #0b2e17; }
 :is(.primary-button, .nav-primary-button, .primary-button-white, .banner-link-wtapper .link-with-icon, .buy-this-template) { border: 2px solid var(--btn); background: var(--btn); color: var(--btn-ink); }
 :is(.primary-button, .nav-primary-button, .primary-button-white, .banner-link-wtapper .link-with-icon, .buy-this-template):is(:hover, :focus-visible) { border-color: var(--btn); background: var(--btn-over); color: var(--btn-over-ink, var(--btn)); opacity: 1; }
 .banner-link-wtapper .link-with-icon:is(:hover, :focus-visible) .text-button-icon { filter: brightness(0) invert(1); }
 .text-button-icon { display: inline-block; }
 .kw-link { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; }
 .kw-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-/* action colour on every solid button */
-.enquiry-alt { background: none; border: 0; padding: 12px 16px; color: var(--action); font-weight: 600; text-decoration: underline; cursor: pointer; border-radius: var(--r-s); }
 .buy-this-template { right: 16px; bottom: 16px; padding: 11px 18px; border-radius: var(--r-pill); font-size: var(--t-small); line-height: 20px; box-shadow: var(--shadow); }
-.buy-this-template .text-block-5 { color: #0b2e17; font-weight: 600; }
+.buy-this-template .text-block-5 { color: inherit; font-weight: 600; }
 .buy-this-template .btn-icon { display: none; }
 
 /* cards */
@@ -395,9 +392,9 @@ a[x-apple-data-detectors], .no-decor a[href^="tel"] { color: inherit; font: inhe
   .light-border-bottom .base-container { padding-bottom: 64px; }
 }
 @media (max-width: 767px) {
-  /* WhatsApp: a round icon on phones; the words stay for screen readers */
-  .buy-this-template { --btn-ink: #fff; --btn-over-ink: #128c4b; justify-content: center; width: 52px; height: 52px; padding: 0; }
-  .buy-this-template::before { content: ""; width: 28px; height: 28px; background: currentColor; -webkit-mask: url(/assets/images/whatsapp.svg) center/contain no-repeat; mask: url(/assets/images/whatsapp.svg) center/contain no-repeat; }
+  /* Email us: a round icon on phones; the words stay for screen readers */
+  .buy-this-template { justify-content: center; width: 52px; height: 52px; padding: 0; }
+  .buy-this-template::before { content: ""; width: 28px; height: 28px; background: currentColor; -webkit-mask: url(/assets/images/email.svg) center/contain no-repeat; mask: url(/assets/images/email.svg) center/contain no-repeat; }
   .buy-this-template .text-block-5 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .number-wrapper-large, .number-wrapper-large.split { row-gap: 32px; }
   .spark-super-simple-flat-tabs-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
