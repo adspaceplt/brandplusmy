@@ -273,9 +273,9 @@ a[x-apple-data-detectors], .no-decor a[href^="tel"] { color: inherit; font: inhe
 .footer-title { color: #fff; font-size: var(--h-page); font-weight: 600; line-height: var(--lh-hero); letter-spacing: -.045em; text-align: left; max-width: 13em; }
 .footer-brand-description { text-align: left; font-size: var(--t-lead); line-height: var(--lh-text); margin-left: 0; }
 /* brand logo: always in its original colours, on a white strip across the full page width */
-.footer .footer-brand, .footer-brand.w--current { display: block; width: 100%; margin: 56px 0 0; padding: 24px 0; text-align: left; border-radius: 0; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
+.footer .footer-brand, .footer-brand.w--current { display: block; width: 100%; margin: 56px 0 0; padding: 24px 0; text-align: center; border-radius: 0; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
 .footer-bottom-wrapper { margin-top: 0; }
-.footer-logo { width: 300px; max-width: 70vw; height: auto; padding: 0; margin-left: -6px; background: none; border-radius: 0; }
+.footer-logo { width: 190px; max-width: 70vw; height: auto; padding: 0; margin: 0 auto; background: none; border-radius: 0; }
 .more-templates { position: static; margin: 0 auto; box-shadow: none; width: max-content; max-width: 100%; }
 
 /* plastic injection molding page */
